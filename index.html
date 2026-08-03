@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestPlan — Planeje seus investimentos</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">IP</span>
+      <span class="brand-name">InvestPlan</span>
+    </div>
+    <nav class="tabs" id="mainNav">
+      <button class="tab-btn active" data-tab="home">Início</button>
+      <button class="tab-btn" data-tab="quiz">Questionário</button>
+      <button class="tab-btn" data-tab="dashboard">Meu Painel</button>
+      <button class="tab-btn" data-tab="calculator">Calculadora</button>
+      <button class="tab-btn" data-tab="goals">Metas</button>
+      <button class="tab-btn" data-tab="portfolio">Carteira Ideal</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="tab-panel active" id="tab-home">
+    <div class="hero">
+      <h1>Planeje seu futuro financeiro</h1>
+      <p class="hero-sub">Responda algumas perguntas rápidas sobre sua vida financeira e receba um plano de
+        investimento personalizado: quanto investir por mês, quanto tempo até atingir seus objetivos e como
+        montar sua carteira ideal.</p>
+      <button class="btn btn-primary btn-lg" id="startQuizBtn">Começar agora</button>
+      <div class="hero-cards">
+        <div class="hero-card">
+          <h3>1. Seu perfil</h3>
+          <p>Conte sua renda, gastos, idade e objetivos.</p>
+        </div>
+        <div class="hero-card">
+          <h3>2. Seu plano</h3>
+          <p>Veja quanto investir por mês sem comprometer seu orçamento.</p>
+        </div>
+        <div class="hero-card">
+          <h3>3. Sua carteira</h3>
+          <p>Descubra a alocação ideal de ativos para o seu perfil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="tab-panel" id="tab-quiz">
+    <div class="card wizard-card">
+      <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
+
+      <form id="quizForm">
+        <div class="quiz-step" data-step="1">
+          <h2>Qual é o seu perfil de investidor?</h2>
+          <p class="step-hint">Isso define o quanto de risco você está disposto a correr em troca de retorno.</p>
+          <div class="option-grid" id="profileOptions">
+            <label class="option-card">
+              <input type="radio" name="profile" value="conservador" required>
+              <span class="option-title">Conservador</span>
+              <span class="option-desc">Prioriza segurança, aceita retornos menores.</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="profile" value="moderado">
+              <span class="option-title">Moderado</span>
+              <span class="option-desc">Equilíbrio entre segurança e crescimento.</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="profile" value="agressivo">
+              <span class="option-title">Agressivo</span>
+              <span class="option-desc">Busca maior retorno, tolera mais oscilação.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="2">
+          <h2>Sua idade</h2>
+          <div class="field">
+            <label for="age">Quantos anos você tem?</label>
+            <input type="number" id="age" name="age" min="14" max="100" required placeholder="Ex: 30">
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="3">
+          <h2>Sua renda mensal</h2>
+          <div class="field">
+            <label for="income">Quanto você ganha por mês (líquido)?</label>
+            <input type="number" id="income" name="income" min="0" step="0.01" required placeholder="Ex: 5000">
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="4">
+          <h2>Seus custos fixos</h2>
+          <p class="step-hint">Aluguel, financiamento, contas de consumo, escola, planos, etc.</p>
+          <div class="field">
+            <label for="fixedCosts">Total de custos fixos por mês</label>
+            <input type="number" id="fixedCosts" name="fixedCosts" min="0" step="0.01" required placeholder="Ex: 2000">
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="5">
+          <h2>Seus custos variáveis</h2>
+          <p class="step-hint">Lazer, alimentação fora, compras, imprevistos, etc.</p>
+          <div class="field">
+            <label for="variableCosts">Total de custos variáveis por mês</label>
+            <input type="number" id="variableCosts" name="variableCosts" min="0" step="0.01" required placeholder="Ex: 800">
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="6">
+          <h2>Aposentadoria</h2>
+          <div class="field">
+            <label for="retirementAge">Com quantos anos você quer se aposentar / viver de renda?</label>
+            <input type="number" id="retirementAge" name="retirementAge" min="18" max="100" required placeholder="Ex: 60">
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="7">
+          <h2>Renda desejada dos investimentos</h2>
+          <p class="step-hint">Quanto você gostaria de receber por mês vivendo de renda (em valores de hoje)?</p>
+          <div class="field">
+            <label for="desiredIncome">Renda mensal desejada</label>
+            <input type="number" id="desiredIncome" name="desiredIncome" min="0" step="0.01" required placeholder="Ex: 4000">
+          </div>
+        </div>
+
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-secondary" id="quizBackBtn">Voltar</button>
+          <button type="button" class="btn btn-primary" id="quizNextBtn">Próximo</button>
+          <button type="submit" class="btn btn-primary" id="quizSubmitBtn" hidden>Ver meu plano</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="tab-panel" id="tab-dashboard">
+    <div id="dashboardEmpty" class="empty-state">
+      <h2>Você ainda não respondeu o questionário</h2>
+      <p>Responda algumas perguntas rápidas para ver seu plano personalizado.</p>
+      <button class="btn btn-primary" data-goto="quiz">Responder agora</button>
+    </div>
+
+    <div id="dashboardContent" class="dashboard-grid" hidden>
+      <div class="card stat-card">
+        <span class="stat-label">Renda mensal</span>
+        <span class="stat-value" id="dInc">—</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Custos totais</span>
+        <span class="stat-value" id="dCosts">—</span>
+      </div>
+      <div class="card stat-card highlight">
+        <span class="stat-label">Sugerido para investir/mês</span>
+        <span class="stat-value" id="dInvest">—</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Sobra livre/mês</span>
+        <span class="stat-value" id="dFree">—</span>
+      </div>
+
+      <div class="card wide-card">
+        <h3>Sua meta de aposentadoria</h3>
+        <div id="retirementSummary"></div>
+      </div>
+
+      <div class="card wide-card">
+        <h3>Alocação recomendada</h3>
+        <div id="dashAllocation" class="allocation-list"></div>
+      </div>
+
+      <div class="card wide-card">
+        <button class="btn btn-secondary" data-goto="quiz">Refazer questionário</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="tab-panel" id="tab-calculator">
+    <div class="card">
+      <h2>Calculadora de investimentos</h2>
+      <p class="step-hint">Simule seus investimentos com juros compostos. Escolha o que você quer descobrir.</p>
+
+      <div class="mode-switch" id="calcModeSwitch">
+        <button class="mode-btn active" data-mode="time">Quanto tempo para atingir uma meta?</button>
+        <button class="mode-btn" data-mode="contribution">Quanto investir por mês?</button>
+      </div>
+
+      <form id="calcForm" class="calc-form">
+        <div class="field">
+          <label for="calcInitial">Valor inicial já investido (R$)</label>
+          <input type="number" id="calcInitial" min="0" step="0.01" value="0">
+        </div>
+        <div class="field" id="calcContribField">
+          <label for="calcContribution">Investimento mensal (R$)</label>
+          <input type="number" id="calcContribution" min="0" step="0.01" value="500">
+        </div>
+        <div class="field">
+          <label for="calcRate">Rentabilidade esperada (% ao ano)</label>
+          <input type="number" id="calcRate" min="0" step="0.01" value="11">
+        </div>
+        <div class="field">
+          <label for="calcGoal">Valor da meta (R$)</label>
+          <input type="number" id="calcGoal" min="0" step="0.01" value="100000">
+        </div>
+        <div class="field" id="calcTimeField" hidden>
+          <label for="calcTime">Prazo desejado (anos)</label>
+          <input type="number" id="calcTime" min="0" step="0.1" value="10">
+        </div>
+        <button type="submit" class="btn btn-primary">Calcular</button>
+      </form>
+
+      <div class="result-box" id="calcResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section class="tab-panel" id="tab-goals">
+    <div class="card">
+      <h2>Planejador de metas</h2>
+      <p class="step-hint">Quer viajar, comprar algo ou realizar um projeto? Informe o objetivo e o custo estimado
+        para montar um plano de economia. Se não souber o valor de passagens, use o link de busca para pesquisar
+        antes de preencher.</p>
+
+      <form id="goalForm" class="calc-form">
+        <div class="field">
+          <label for="goalName">Nome do objetivo</label>
+          <input type="text" id="goalName" required placeholder="Ex: Viagem para Portugal">
+        </div>
+        <div class="field">
+          <label for="goalCost">Custo total estimado (R$)</label>
+          <input type="number" id="goalCost" min="0" step="0.01" required placeholder="Ex: 15000">
+        </div>
+        <div class="field">
+          <label for="goalOrigin">Cidade de origem (opcional, para buscar passagens)</label>
+          <input type="text" id="goalOrigin" placeholder="Ex: São Paulo">
+        </div>
+        <div class="field">
+          <label for="goalDestination">Destino (opcional, para buscar passagens)</label>
+          <input type="text" id="goalDestination" placeholder="Ex: Lisboa">
+        </div>
+        <div class="field">
+          <label for="goalMode">Como você quer planejar?</label>
+          <select id="goalMode">
+            <option value="byTime">Tenho um prazo — quanto preciso guardar por mês</option>
+            <option value="byContribution">Tenho um valor mensal — quanto tempo vai levar</option>
+          </select>
+        </div>
+        <div class="field" id="goalTimeField">
+          <label for="goalTime">Prazo (meses)</label>
+          <input type="number" id="goalTime" min="1" value="12">
+        </div>
+        <div class="field" id="goalContribField" hidden>
+          <label for="goalContribution">Valor que você pode guardar por mês (R$)</label>
+          <input type="number" id="goalContribution" min="0" step="0.01" value="500">
+        </div>
+        <div class="field">
+          <label for="goalRate">Rentabilidade esperada da reserva (% ao ano)</label>
+          <input type="number" id="goalRate" min="0" step="0.01" value="8">
+        </div>
+        <button type="submit" class="btn btn-primary">Montar plano</button>
+      </form>
+
+      <div class="result-box" id="goalResult" hidden></div>
+      <a id="goalFlightLink" class="flight-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        Pesquisar passagens para este destino →
+      </a>
+
+      <h3 class="goals-list-title" id="goalsListTitle" hidden>Meus objetivos salvos</h3>
+      <div id="goalsList" class="goals-list"></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="tab-panel" id="tab-portfolio">
+    <div id="portfolioEmpty" class="empty-state">
+      <h2>Responda o questionário primeiro</h2>
+      <p>Precisamos saber seu perfil de investidor para montar sua carteira ideal.</p>
+      <button class="btn btn-primary" data-goto="quiz">Responder agora</button>
+    </div>
+
+    <div id="portfolioContent" hidden>
+      <div class="card">
+        <h2>Carteira ideal — perfil <span id="pProfileName"></span></h2>
+        <p class="step-hint">Sugestão de distribuição por classe de ativo. Os exemplos são categorias
+          genéricas para fins educativos, não recomendação de compra de ativos específicos. Consulte um
+          profissional certificado antes de investir.</p>
+
+        <div class="field">
+          <label for="portfolioAmount">Quanto você tem disponível para investir por mês?</label>
+          <input type="number" id="portfolioAmount" min="0" step="0.01">
+        </div>
+
+        <div id="portfolioBreakdown" class="allocation-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Exemplos de ativos por classe</h3>
+        <div id="portfolioExamples" class="examples-grid"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>InvestPlan é uma ferramenta educacional de planejamento financeiro. Os cálculos usam projeções e
+    taxas informadas por você — não são garantia de rentabilidade futura. Nada aqui constitui
+    recomendação de investimento; consulte um profissional certificado (CVM/ANBIMA) antes de tomar decisões.</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
